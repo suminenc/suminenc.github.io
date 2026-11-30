@@ -49,6 +49,8 @@ export const methods: Method[] = [
     patent: { no: '제10-1789032호', name: 'FRP 스파이크 앵커용 접착제 조성물 및 이를 이용한 콘크리트 구조물의 보강 공법', registered: '2017-10-17', cert: '/img/patent/10-1789032.webp' },
     thumb: im('construct_1_img04'),
     blocks: [
+      // 2026-12-01 수민이앤씨판 ADF 영상(HNC 영상 틀, 2017 한미약품 평택 현장 사진 6단계, 얼굴 가림). 한길 원본엔 ADF 영상이 없었음
+      { type: 'video', title: '공법 영상', src: '/video/adf.mp4', poster: '/img/method/adf_video_poster.webp' },
       {
         type: 'text',
         title: '개요',
