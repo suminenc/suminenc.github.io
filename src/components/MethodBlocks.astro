@@ -84,15 +84,22 @@ function pairUp(items: Step[], c: { a: string; b: string }): Cell[] {
       </dl>
     )}
     {b.type === 'video' && (
-      <div class="video">
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${b.youtubeId}?rel=0`}
-          title={`${alt} 영상`}
-          loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
-      </div>
+      <>
+        <div class="video">
+          {b.src ? (
+            <video src={b.src} poster={b.poster} controls preload="none" playsinline title={`${alt} 영상`}></video>
+          ) : (
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${b.youtubeId}?rel=0`}
+              title={`${alt} 영상`}
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          )}
+        </div>
+        {b.cap && <p class="video-cap">{b.cap}</p>}
+      </>
     )}
   </section>
 ))}

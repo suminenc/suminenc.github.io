@@ -10,7 +10,8 @@ export type Block =
   // compare: 웹에서 두 캡션(a, b)이 번갈아 나오는 그림을 「바꿔 보기」 스위치로 묶음(카탈로그 인쇄는 그대로 격자)
   | { type: 'figures'; title: string; items: Step[]; cols?: number; compare?: { a: string; b: string } }
   | { type: 'dl'; title: string; items: { dt: string; dd?: string[] }[] }
-  | { type: 'video'; title: string; youtubeId: string };
+  // video: 유튜브(youtubeId) 또는 홈페이지에 직접 올린 영상(src, poster). cap은 영상 아래 작은 글(출처 등)
+  | { type: 'video'; title: string; youtubeId?: string; src?: string; poster?: string; cap?: string };
 
 export type Method = {
   group: 'reinforce' | 'pile';
@@ -469,6 +470,8 @@ export const methods: Method[] = [
     short: '기존 구조물 하중을 반력으로 강관을 압입하는 저소음·무진동 기초 보강 공법',
     thumb: im('civilEngineering_4_img05'),
     blocks: [
+      // 2026-11-30 수민이앤씨판 PPP 영상(HNC 영상 틀). 수민이앤씨 유튜브 채널이 없어 홈페이지에 직접 올림
+      { type: 'video', title: '공법 영상', src: '/video/ppp.mp4', poster: '/img/method/ppp_video_poster.webp', cap: '3D 시공 영상: ㈜센구조연구소 제공. 압입강관말뚝(PPP)공법은 ㈜센구조연구소 특허공법으로, 수민이앤씨가 협업 시공합니다.' },
       {
         type: 'list',
         title: '공법 개요',

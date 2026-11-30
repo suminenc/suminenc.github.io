@@ -95,7 +95,9 @@ ul { list-style: none; }
 
 /* 영상 */
 .video { position: relative; aspect-ratio: 16 / 9; max-width: var(--read); border-radius: var(--radius); overflow: hidden; background: #000; }
-.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video video { background: #fff; object-fit: contain; }
+.video-cap { max-width: var(--read); margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.6; }
 
 /* 공법 카드 */
 .cards { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: var(--gap); }
