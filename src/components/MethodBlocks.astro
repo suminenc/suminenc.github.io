@@ -85,7 +85,7 @@ function pairUp(items: Step[], c: { a: string; b: string }): Cell[] {
     )}
     {b.type === 'video' && (
       <>
-        <div class="video">
+        <div class:list={["video", { file: !!b.src }]}>
           {b.src ? (
             <video src={b.src} poster={b.poster} controls preload="none" playsinline title={`${alt} 영상`}></video>
           ) : (

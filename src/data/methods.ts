@@ -242,7 +242,8 @@ export const methods: Method[] = [
     patent: { no: '제10-0982951호', name: '기시공된 기초 콘크리트체의 보강방법', registered: '2010-09-13', cert: '/img/patent/10-0982951.webp' },
     thumb: im('civilEngineering_1_img16'),
     blocks: [
-      { type: 'video', title: '공법 영상', youtubeId: '2PX2wEMOWxA' },
+      // 2026-11-30 옛 한길 유튜브(2PX2wEMOWxA) → 수민이앤씨판 HNC 영상(대표님 11-03 제작, 현장 사진 얼굴 가림)
+      { type: 'video', title: '공법 영상', src: '/video/hnc.mp4', poster: '/img/method/hnc_video_poster.webp' },
       {
         type: 'text',
         title: '기술 개요',
@@ -327,7 +328,8 @@ export const methods: Method[] = [
     patent: { no: '제10-2054157호', name: '응력 구속구가 구비된 마이크로 파일과 마찰 저항이 향상된 마이크로 파일 기초 및 그 시공방법', registered: '2019-12-04', cert: '/img/patent/10-2054157.webp' },
     thumb: im('civil_2_04'),
     blocks: [
-      { type: 'video', title: '공법 영상', youtubeId: 'ZpyIObkMhVk' },
+      // 2026-11-30 옛 한길 유튜브(ZpyIObkMhVk) → 수민이앤씨판 FIP 영상(HNC 수민판과 같은 방식, 현장 사진 얼굴 가림)
+      { type: 'video', title: '공법 영상', src: '/video/fip.mp4', poster: '/img/method/fip_video_poster.webp' },
       {
         type: 'list',
         title: '공법 특징',
