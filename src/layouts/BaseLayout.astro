@@ -78,6 +78,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a class="qc-sms" href={`sms:${company.phone}`}>문자 보내기</a>
   </nav>
 
+  <!-- 연락 단추 계수기(2026-12-17 대표님): 전화·문자·메일·카탈로그 단추를 누르면 페이지·자리만 보냄. 쿠키·IP 저장 없음.
+       받는 쪽 D:\sumin\business\tools\click-counter (Cloudflare Worker + D1) -->
+  <script is:inline>
+    (function () {
+      if (location.hostname !== 'suminenc.github.io' || !navigator.sendBeacon) return;
+      var END = 'https://sumin-clicks.sky-sap-2027.workers.dev/c';
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var h = a.getAttribute('href') || '';
+        var k = h.indexOf('tel:') === 0 ? 'tel' : h.indexOf('sms:') === 0 ? 'sms' : h.indexOf('mailto:') === 0 ? 'mail'
+          : (a.hasAttribute('download') && /\.pdf$/i.test(h)) ? 'catalog' : '';
+        if (!k) return;
+        var s = a.closest('.quick-call') ? 'quick' : a.closest('footer') ? 'footer' : 'main';
+        navigator.sendBeacon(END, JSON.stringify({ k: k, p: location.pathname, s: s }));
+      }, true);
+    })();
+  </script>
+
   <script>
     // 화면에 큰 「전화 걸기」 단추가 보이는 동안은 아래 고정 단추를 숨김(같은 단추 두 번 안 보이게)
     const qc = document.querySelector<HTMLElement>('.quick-call');
