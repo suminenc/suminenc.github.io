@@ -8,11 +8,11 @@ export type CatPage = { slug: string; part?: string; blocks: CatBlock[] };
 export const catalogPages: CatPage[] = [
   {
     slug: 'smart-frp', part: '1/2',
-    blocks: [{ block: 0 }, { block: 1, cols: 2 }],
+    blocks: [{ block: 1 }, { block: 2, cols: 2 }],
   },
   {
     slug: 'smart-frp', part: '2/2',
-    blocks: [{ block: 2, cols: 2, ratio: '1.75 / 1' }, { block: 4, cols: 4, ratio: '1.9 / 1', title: '탄소판 + 탄소섬유시트 시공 순서 (휨·전단 동시 보강)' }],
+    blocks: [{ block: 3, cols: 2, ratio: '1.75 / 1' }, { block: 5, cols: 4, ratio: '1.9 / 1', title: '탄소판 + 탄소섬유시트 시공 순서 (휨·전단 동시 보강)' }],
   },
   {
     slug: 'steel-plate',
@@ -56,11 +56,11 @@ export const catalogPages: CatPage[] = [
   },
   {
     slug: 'press-in', part: '1/2',
-    blocks: [{ block: 0 }, { block: 2 }],
+    blocks: [{ block: 1 }, { block: 3 }],
   },
   {
     slug: 'press-in', part: '2/2',
-    blocks: [{ block: 4 }, { block: 1, cols: 2, ratio: '1.15 / 1' }, { block: 3 }],
+    blocks: [{ block: 5 }, { block: 2, cols: 2, ratio: '1.15 / 1' }, { block: 4 }],
   },
 ];
 
@@ -68,7 +68,7 @@ export const catalogPages: CatPage[] = [
 export const overview: Record<string, { fit: string; point: string }> = {
   'smart-frp': { fit: '보·슬래브 휨·전단 보강, FRP 보강재의 단부 박리가 우려되는 부재', point: 'FRP 스파이크 앵커로 단부 박리 억제, 연성 거동 유도' },
   'steel-plate': { fit: '철근량 부족·사용하중 증가로 휨·전단 내력이 부족한 보·슬래브', point: '앵커 고정 + 에폭시 주입 접착, 휨·전단 내력과 강성 증진' },
-  'steel-section': { fit: '내력이 크게 부족한 보·기둥, 보조 지지점이 필요한 부재', point: 'H형강 제작·케미컬앵커 고정, 고력볼트·용접 접합' },
+  'steel-section': { fit: '내력이 크게 부족한 보·기둥, 보조 지지점이 필요한 부재', point: 'H형강(H빔) 제작·케미컬앵커 고정, 고력볼트·용접 접합' },
   'carbon-sheet': { fit: '보 전단 보강, 기둥 내진(횡구속) 보강, 곡면·복잡 형상 부재', point: '현장 함침 외부부착, 경량·무부식, 단면 증가 없음' },
   'carbon-plate': { fit: '사용하중이 증가한 슬래브·보의 휨 보강', point: '공장 인발성형판으로 품질 균일, 함침 공정 없어 공기 단축' },
   hnc: { fit: '기존 기초 위 마이크로파일 보강, 수직 증축·리모델링', point: '기초 철거 없이, 층고 변화 없이 정착부재로 파일·기초 일체화' },

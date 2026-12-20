@@ -19,7 +19,7 @@ export const works: Work[] = [
   { ym: "2023.10", title: "양양 기사문항 구조보강공사", builder: "보경건설", method: 'reinforce' },
   { ym: "2023.09", title: "고양지축 B-1BL 지하주차장 탄소섬유시트보강공사", builder: "우암건설", method: 'reinforce' },
   { ym: "2023.07", title: "전남 무안 오룡지구 42BL 구조보강공사", builder: "현대엔지니어링", method: 'reinforce' },
-  { ym: "2023.06", title: "화성남양지구 저수조 H형강기둥보강공사", owner: "LH화성사업본부", method: 'reinforce', pub: true },
+  { ym: "2023.06", title: "화성남양지구 저수조 H형강(H빔)기둥보강공사", owner: "LH화성사업본부", method: 'reinforce', pub: true },
   { ym: "2023.05", title: "대곡-소사 지하유출수 처리시설 신축공사 중 마이크로파일공사", builder: "현대건설", method: 'pile' },
   { ym: "2023.02", title: "경기 고양시 일산서구 대화동 구조보강공사", owner: "피플몬스터", method: 'reinforce' },
   { ym: "2023.01", title: "경희여고 본관동 내진보강 공사 중 마이크로파일공사", builder: "서광이엔씨", method: 'pile' },
