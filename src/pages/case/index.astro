@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { cases } from '../../data/cases';
+---
+<BaseLayout title="시공 사례" description="수민이앤씨 시공 사례. 구조보강 현장의 보강 위치, 상세도, 현장 사진과 보강 전후 3D를 봅니다." section="case">
+  <div class="page-head">
+    <div class="inner">
+      <p class="crumb">시공 사례</p>
+      <h1>시공 사례</h1>
+      <p class="lead">보강 위치와 상세도, 현장 사진을 현장별로 정리하였습니다.</p>
+    </div>
+  </div>
+  <div class="inner">
+    <section class="section">
+      <div class="cards" style="--cols:3">
+        {cases.map((c) => (
+          <a class="card" href={`/case/${c.slug}/`}>
+            <div class="ph">
+              <img src={`/img/case/${c.slug}/thumb.webp`} alt="" width="800" height="600" />
+              {c.model && <span class="tag">3D</span>}
+            </div>
+            <div class="body">
+              <h3>{c.title}</h3>
+              <p>{c.place}, {c.ym}</p>
+              <p>{c.short}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section class="section">
+      <p>참여한 현장 전체 목록은 <a href="/works/">시공 경력</a>에서 볼 수 있습니다.</p>
+    </section>
+  </div>
+</BaseLayout>

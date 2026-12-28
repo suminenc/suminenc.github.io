@@ -6,9 +6,10 @@ interface Props {
   title?: string;
   description?: string;
   section?: string;
+  image?: string;   // 링크 카드 그림(없으면 심볼)
 }
 
-const { title, description = company.summary, section } = Astro.props;
+const { title, description = company.summary, section, image = '/assets/symbol.png' } = Astro.props;
 const pageTitle = title ? `${title} | ${company.name}` : `${company.name} | 구조보강 · 소구경파일`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -23,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:type" content="website">
   <meta property="og:title" content={pageTitle}>
   <meta property="og:description" content={description}>
-  <meta property="og:image" content={new URL('/assets/symbol.png', Astro.site)}>
+  <meta property="og:image" content={new URL(image, Astro.site)}>
   <meta property="og:url" content={canonical}>
   <meta name="naver-site-verification" content="fafe47a6096554c578829e9dc28d04c9a83af1cd">
   <meta name="google-site-verification" content="HN1UHYLBR9RDve1giPJOnkLyRBS_EQHjaNP9wBNUQxQ">
