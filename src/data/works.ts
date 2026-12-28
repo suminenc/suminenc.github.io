@@ -3,6 +3,7 @@
 export type Work = { ym: string; title: string; owner?: string; builder?: string; method: 'reinforce' | 'pile'; pub?: boolean; blog?: string };
 
 export const works: Work[] = [
+  { ym: "2026.12", title: "광명 철산동 대수선 및 용도변경 중 구조보강공사", builder: "예본아이디", method: 'reinforce', blog: "/case/cheolsan-stair-opening/" },
   { ym: "2026.09", title: "인천 가좌수소충전소 증설 중 마이크로파일공사", builder: "다원종합건설", method: 'pile' },
   { ym: "2026.07", title: "동명빌딩 구조보강공사", owner: "동명여고", method: 'reinforce' },
   { ym: "2026.07", title: "안성 도드람 리모델링공사 및 증축공사 중 압입파일공사", builder: "성주건설", method: 'pile' },
