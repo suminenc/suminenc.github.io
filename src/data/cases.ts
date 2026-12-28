@@ -27,7 +27,7 @@ export const cases: Case[] = [
     drawings: [
       { src: `${dir}/draw-plan.webp`, cap: '보강평면도와 보강개념도', w: 2400, h: 3133 },
       { src: `${dir}/draw-splice.webp`, cap: '이음부 상세도', w: 2400, h: 857 },
-      { src: `${dir}/draw-skew.webp`, cap: '사선 접합부 상세도', w: 2400, h: 857 },
+      { src: `${dir}/draw-skew.webp`, cap: '접합부 상세도', w: 2400, h: 857 },
       { src: `${dir}/draw-endplate.webp`, cap: '엔드플레이트 및 케미컬앵커 상세도', w: 2400, h: 857 },
     ],
     photos: [
