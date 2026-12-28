@@ -1,4 +1,4 @@
-// 시공 경력 목록 — tools/works/export_works.py 가 대표님 검토가 끝난 해(reviewed.json)로 만든다(손으로 고치지 말 것).
+// 시공 경력 목록 — 원본. 「홈페이지 고치기」 화면에서 고친다(tools/works/export_works.py로 덮어쓰지 않음).
 // 블로그 글을 쓰면 해당 줄의 blog 에 주소만 넣는다(다시 만들어도 이어받음).
 export type Work = { ym: string; title: string; owner?: string; builder?: string; method: 'reinforce' | 'pile'; pub?: boolean; blog?: string };
 
