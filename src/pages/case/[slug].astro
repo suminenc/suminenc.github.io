@@ -38,7 +38,7 @@ const { c } = Astro.props;
       <div class="draws">
         {c.drawings.map((d) => (
           <figure>
-            <a href={d.src} target="_blank" rel="noopener"><img src={d.src} alt={d.cap} width={d.w} height={d.h} loading="lazy" decoding="async" /></a>
+            <a href={d.src} target="_blank" rel="noopener"><img class={d.h > d.w ? 'tall' : undefined} src={d.src} alt={d.cap} width={d.w} height={d.h} loading="lazy" decoding="async" /></a>
             <figcaption><b>{d.cap}</b>{d.text}</figcaption>
           </figure>
         ))}
@@ -67,7 +67,28 @@ const { c } = Astro.props;
     </section>
   </div>
 
+  {/* 도면 크게 보기: 누르면 화면에 맞게, 도면을 한 번 더 누르면 글자를 읽을 크기로 */}
+  <dialog class="zoom" aria-label="도면 크게 보기"><button type="button" class="btn">닫기</button><div class="pan"><img alt="" /></div></dialog>
+
   <script>
+    const dlg = document.querySelector<HTMLDialogElement>('.zoom')!;
+    const pan = dlg.querySelector<HTMLElement>('.pan')!, big = dlg.querySelector('img')!;
+    document.querySelectorAll<HTMLAnchorElement>('.draws a').forEach((l) => l.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const src = l.querySelector('img')!;
+      big.src = l.href; big.alt = src.alt; big.width = src.width; big.height = src.height;
+      dlg.classList.remove('in'); dlg.showModal();
+    }));
+    big.addEventListener('click', (e) => {
+      if (!big.complete || !big.naturalWidth) return;   // 도면이 다 뜨기 전에 누르면 무시
+      const r = big.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      dlg.classList.toggle('in');
+      const n = big.getBoundingClientRect();
+      pan.scrollTo(n.width * x - pan.clientWidth / 2, n.height * y - pan.clientHeight / 2);
+    });
+    dlg.querySelector('button')!.addEventListener('click', () => dlg.close());
+
     const a = document.querySelector<HTMLAnchorElement>('.m3d');
     a?.addEventListener('click', (e) => {
       if (window.innerWidth < 1000 || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -85,11 +106,18 @@ const { c } = Astro.props;
   .m3d .btn { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); }
   .m3d-frame { display: block; width: 100%; height: min(78vh, 760px); border: 1px solid var(--line); border-radius: var(--radius); }
   .m3d-note { margin-top: 10px; font-size: 14px; color: var(--muted); }
-  .draws { display: grid; gap: 28px; max-width: 900px; }
+  .draws { display: grid; gap: 28px; }
   .draws figure { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
   .draws img { width: 100%; }
+  .draws img.tall { max-width: 760px; margin: 0 auto; }
   .draws figcaption { margin-top: 12px; font-size: 15px; }
   .draws figcaption b { display: block; color: var(--navy); }
+  .draws a { display: block; cursor: zoom-in; }
+  .zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; margin: 0; background: #fff; }
+  .zoom .btn { position: absolute; right: 14px; top: 14px; z-index: 1; min-height: 44px; border: 0; cursor: pointer; }
+  .zoom .pan { width: 100%; height: 100%; overflow: auto; display: grid; }
+  .zoom img { width: auto; height: auto; max-width: 100%; max-height: 100dvh; margin: auto; cursor: zoom-in; }
+  .zoom.in img { width: max(200vw, 1700px); max-width: none; max-height: none; cursor: zoom-out; }
   .more, .ask { margin: 16px 0; }
   @media (max-width: 520px) { .m3d .btn { bottom: 12px; min-height: 44px; } .draws figure { padding: 8px; } }
 </style>

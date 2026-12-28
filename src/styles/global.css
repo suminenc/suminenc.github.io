@@ -129,6 +129,8 @@ a.card:hover { box-shadow: 0 8px 24px rgba(16,43,74,.12); transform: translateY(
 @media (max-width: 1000px) {
   .cards.compact { grid-template-columns: repeat(3, 1fr); }
 }
+/* 메뉴가 7개라 좁은 창에서 두 줄로 꺾이지 않게 간격을 줄임(2026-12-28) */
+@media (min-width: 861px) and (max-width: 960px) { .site-nav a { padding: 8px 10px; white-space: nowrap; } }
 @media (max-width: 860px) {
   :root { --sec: 52px; --gap: 14px; }
   .menu-btn { display: block; }
