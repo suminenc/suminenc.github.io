@@ -36,7 +36,7 @@ export const cases: Case[] = [
       { src: `${dir}/p03.webp`, cap: '지상 1층 슬래브 개구부' },
       { src: `${dir}/p08.webp`, cap: '지하 2층 거치 완료' },
       { src: `${dir}/p11.webp`, cap: '지하 1층 거치 완료' },
-      { src: `${dir}/p18.webp`, cap: '에폭시 주입' },
+      { src: `${dir}/p18.webp`, cap: '에폭시 씰링 및 주입' },
       { src: `${dir}/p21.webp`, cap: '지하 2층 보강 완료' },
       { src: `${dir}/p23.webp`, cap: '지하 1층 보강 완료' },
     ],
