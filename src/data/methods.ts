@@ -35,9 +35,6 @@ export const groups = {
 } as const;
 
 const im = (name: string) => `/img/method/${name}.webp`;
-const steps = (names: string[], caps: string[]): Step[] => names.map((n, i) => ({ img: im(n), cap: caps[i] }));
-const seq = (prefix: string, from: number, to: number) =>
-  Array.from({ length: to - from + 1 }, (_, i) => `${prefix}${String(from + i).padStart(2, '0')}`);
 
 export const methods: Method[] = [
   // ───── 구조보강 ─────
@@ -66,13 +63,23 @@ export const methods: Method[] = [
         type: 'steps',
         title: '탄소섬유시트',
         contain: true,
-        items: steps(seq('construct_1_img', 1, 4), ['섬유시트 시공', '천공 후 케미컬앵커 주입', '상도레진 도포 및 FRP 스파이크 앵커 부착', '작업 완료']),
+        items: [
+          { img: im('construct_1_img01'), cap: '섬유시트 시공' },
+          { img: im('construct_1_img02'), cap: '천공 후 케미컬앵커 주입' },
+          { img: im('construct_1_img03'), cap: '상도레진 도포 및 FRP 스파이크 앵커 부착' },
+          { img: im('construct_1_img04'), cap: '작업 완료' },
+        ],
       },
       {
         type: 'steps',
         title: '탄소판',
         contain: true,
-        items: steps(seq('construct_1_img', 5, 8), ['보강판넬 부착', '천공 후 케미컬앵커 주입', 'FRP 스파이크 앵커 부착', '작업 완료']),
+        items: [
+          { img: im('construct_1_img05'), cap: '보강판넬 부착' },
+          { img: im('construct_1_img06'), cap: '천공 후 케미컬앵커 주입' },
+          { img: im('construct_1_img07'), cap: 'FRP 스파이크 앵커 부착' },
+          { img: im('construct_1_img08'), cap: '작업 완료' },
+        ],
       },
       {
         type: 'text',
@@ -83,10 +90,16 @@ export const methods: Method[] = [
         type: 'steps',
         title: '탄소판 + 탄소섬유시트 시공 순서',
         contain: true,
-        items: steps(seq('construct_1_img', 9, 16), [
-          '보강판넬 부착', '천공 후 케미컬앵커 주입', 'FRP 스파이크 앵커 부착', '휨 보강 완료',
-          '섬유시트 시공', '천공 후 케미컬앵커 주입', '상도레진 도포 및 FRP 스파이크 앵커 부착', '전단 보강 완료',
-        ]),
+        items: [
+          { img: im('construct_1_img09'), cap: '보강판넬 부착' },
+          { img: im('construct_1_img10'), cap: '천공 후 케미컬앵커 주입' },
+          { img: im('construct_1_img11'), cap: 'FRP 스파이크 앵커 부착' },
+          { img: im('construct_1_img12'), cap: '휨 보강 완료' },
+          { img: im('construct_1_img13'), cap: '섬유시트 시공' },
+          { img: im('construct_1_img14'), cap: '천공 후 케미컬앵커 주입' },
+          { img: im('construct_1_img15'), cap: '상도레진 도포 및 FRP 스파이크 앵커 부착' },
+          { img: im('construct_1_img16'), cap: '전단 보강 완료' },
+        ],
       },
     ],
   },
@@ -110,7 +123,14 @@ export const methods: Method[] = [
         type: 'steps',
         title: '시공 사진',
         cols: 3,
-        items: steps(seq('construct_3_img', 1, 6), ['착공 전', '현장 가공', '강판 압착', '강판 용접', '에폭시 주입 완료', '보강 완료']),
+        items: [
+          { img: im('construct_3_img01'), cap: '착공 전' },
+          { img: im('construct_3_img02'), cap: '현장 가공' },
+          { img: im('construct_3_img03'), cap: '강판 압착' },
+          { img: im('construct_3_img04'), cap: '강판 용접' },
+          { img: im('construct_3_img05'), cap: '에폭시 주입 완료' },
+          { img: im('construct_3_img06'), cap: '보강 완료' },
+        ],
       },
       {
         type: 'dl',
@@ -138,7 +158,14 @@ export const methods: Method[] = [
         type: 'steps',
         title: 'H형강(H빔) 보강 시공 사진',
         cols: 3,
-        items: steps(seq('construct_4_img', 1, 6), ['강재 제작', '강재 설치', 'H형강(H빔) 베이스판 고정', '에폭시퍼티 실링', '방청 작업', '보강 완료 후 전경']),
+        items: [
+          { img: im('construct_4_img01'), cap: '강재 제작' },
+          { img: im('construct_4_img02'), cap: '강재 설치' },
+          { img: im('construct_4_img03'), cap: 'H형강(H빔) 베이스판 고정' },
+          { img: im('construct_4_img04'), cap: '에폭시퍼티 실링' },
+          { img: im('construct_4_img05'), cap: '방청 작업' },
+          { img: im('construct_4_img06'), cap: '보강 완료 후 전경' },
+        ],
       },
       {
         type: 'dl',
@@ -175,7 +202,14 @@ export const methods: Method[] = [
         type: 'steps',
         title: '시공 순서',
         cols: 3,
-        items: steps(seq('construct_5_img', 1, 6), ['표면 처리', '프라이머 도포 및 불량면 수정', '하도레진 도포', '탄소섬유시트 부착 및 함침', '상도레진 도포', '작업 완료']),
+        items: [
+          { img: im('construct_5_img01'), cap: '표면 처리' },
+          { img: im('construct_5_img02'), cap: '프라이머 도포 및 불량면 수정' },
+          { img: im('construct_5_img03'), cap: '하도레진 도포' },
+          { img: im('construct_5_img04'), cap: '탄소섬유시트 부착 및 함침' },
+          { img: im('construct_5_img05'), cap: '상도레진 도포' },
+          { img: im('construct_5_img06'), cap: '작업 완료' },
+        ],
       },
       {
         type: 'list',
@@ -209,7 +243,13 @@ export const methods: Method[] = [
         type: 'steps',
         title: '시공 순서',
         cols: 3,
-        items: steps(seq('construct_6_img', 1, 5), ['표면 처리', '프라이머 도포 및 불량면 수정', '탄소섬유판 부착', '탄소섬유판 가압', '작업 완료']),
+        items: [
+          { img: im('construct_6_img01'), cap: '표면 처리' },
+          { img: im('construct_6_img02'), cap: '프라이머 도포 및 불량면 수정' },
+          { img: im('construct_6_img03'), cap: '탄소섬유판 부착' },
+          { img: im('construct_6_img04'), cap: '탄소섬유판 가압' },
+          { img: im('construct_6_img05'), cap: '작업 완료' },
+        ],
       },
       {
         type: 'list',
@@ -261,7 +301,14 @@ export const methods: Method[] = [
         title: '공사 진행 도면',
         cols: 3,
         contain: true,
-        items: steps(seq('civil_1_img', 1, 6), ['코어 천공', '케이싱 근입 및 천공', '마이크로파일 삽입', '1차 그라우팅', '정착부재 설치', '2차 그라우팅']),
+        items: [
+          { img: im('civil_1_img01'), cap: '코어 천공' },
+          { img: im('civil_1_img02'), cap: '케이싱 근입 및 천공' },
+          { img: im('civil_1_img03'), cap: '마이크로파일 삽입' },
+          { img: im('civil_1_img04'), cap: '1차 그라우팅' },
+          { img: im('civil_1_img05'), cap: '정착부재 설치' },
+          { img: im('civil_1_img06'), cap: '2차 그라우팅' },
+        ],
       },
       {
         type: 'figures',
@@ -297,10 +344,20 @@ export const methods: Method[] = [
       {
         type: 'steps',
         title: '시공 사진',
-        items: steps(seq('civilEngineering_1_img', 9, 20), [
-          '파일 위치 확인', '코어 천공', '케이싱 타격 근입', '정착장 천공', '강봉 조립 및 설치', '1차 그라우팅 믹싱(시멘트)',
-          '상부정착 모형', '상부정착 설치', '2차 그라우팅(무수축몰탈)', '시공 완료', '시공 완료 전경', '정재하시험',
-        ]),
+        items: [
+          { img: im('civilEngineering_1_img09'), cap: '파일 위치 확인' },
+          { img: im('civilEngineering_1_img10'), cap: '코어 천공' },
+          { img: im('civilEngineering_1_img11'), cap: '케이싱 타격 근입' },
+          { img: im('civilEngineering_1_img12'), cap: '정착장 천공' },
+          { img: im('civilEngineering_1_img13'), cap: '강봉 조립 및 설치' },
+          { img: im('civilEngineering_1_img14'), cap: '1차 그라우팅 믹싱(시멘트)' },
+          { img: im('civilEngineering_1_img15'), cap: '상부정착 모형' },
+          { img: im('civilEngineering_1_img16'), cap: '상부정착 설치' },
+          { img: im('civilEngineering_1_img17'), cap: '2차 그라우팅(무수축몰탈)' },
+          { img: im('civilEngineering_1_img18'), cap: '시공 완료' },
+          { img: im('civilEngineering_1_img19'), cap: '시공 완료 전경' },
+          { img: im('civilEngineering_1_img20'), cap: '정재하시험' },
+        ],
       },
       {
         type: 'figures',
@@ -346,7 +403,13 @@ export const methods: Method[] = [
         type: 'steps',
         title: '공사 진행 도면',
         contain: true,
-        items: steps(seq('civil_2_img', 1, 5), ['작업 전', '케이싱 근입', '정착장 천공', '마이크로파일(FIP 적용) 삽입', '그라우팅 주입']),
+        items: [
+          { img: im('civil_2_img01'), cap: '작업 전' },
+          { img: im('civil_2_img02'), cap: '케이싱 근입' },
+          { img: im('civil_2_img03'), cap: '정착장 천공' },
+          { img: im('civil_2_img04'), cap: '마이크로파일(FIP 적용) 삽입' },
+          { img: im('civil_2_img05'), cap: '그라우팅 주입' },
+        ],
       },
       {
         type: 'figures',
@@ -371,7 +434,14 @@ export const methods: Method[] = [
         type: 'steps',
         title: '시공 사진',
         cols: 3,
-        items: steps(['civil_2_01', 'civil_2_02', 'civil_2_03', 'civil_2_04', 'civil_2_05', 'civil_2_06'], ['작업 전', '케이싱 근입', '정착장 천공', '마이크로파일(FIP 적용) 삽입', '그라우팅 주입', '재하판 설치']),
+        items: [
+          { img: im('civil_2_01'), cap: '작업 전' },
+          { img: im('civil_2_02'), cap: '케이싱 근입' },
+          { img: im('civil_2_03'), cap: '정착장 천공' },
+          { img: im('civil_2_04'), cap: '마이크로파일(FIP 적용) 삽입' },
+          { img: im('civil_2_05'), cap: '그라우팅 주입' },
+          { img: im('civil_2_06'), cap: '재하판 설치' },
+        ],
       },
     ],
   },
@@ -409,10 +479,20 @@ export const methods: Method[] = [
       {
         type: 'steps',
         title: '시공 순서',
-        items: steps(seq('civilEngineering_2_img', 1, 12), [
-          '착수 전 전경', '장비 반입', '케이싱 설치', '용접 이음', '수직도 확인', '천공',
-          '파일 조립(간격재)', '파일 설치', '그라우트 배합', '그라우트 주입', '공사 완료 후 전경', '인장 시험',
-        ]),
+        items: [
+          { img: im('civilEngineering_2_img01'), cap: '착수 전 전경' },
+          { img: im('civilEngineering_2_img02'), cap: '장비 반입' },
+          { img: im('civilEngineering_2_img03'), cap: '케이싱 설치' },
+          { img: im('civilEngineering_2_img04'), cap: '용접 이음' },
+          { img: im('civilEngineering_2_img05'), cap: '수직도 확인' },
+          { img: im('civilEngineering_2_img06'), cap: '천공' },
+          { img: im('civilEngineering_2_img07'), cap: '파일 조립(간격재)' },
+          { img: im('civilEngineering_2_img08'), cap: '파일 설치' },
+          { img: im('civilEngineering_2_img09'), cap: '그라우트 배합' },
+          { img: im('civilEngineering_2_img10'), cap: '그라우트 주입' },
+          { img: im('civilEngineering_2_img11'), cap: '공사 완료 후 전경' },
+          { img: im('civilEngineering_2_img12'), cap: '인장 시험' },
+        ],
       },
       {
         type: 'dl',
@@ -498,7 +578,16 @@ export const methods: Method[] = [
       {
         type: 'steps',
         title: '시공 순서',
-        items: steps(seq('civilEngineering_4_img', 1, 8), ['작업 전', '코어 천공', '코어 천공 완료', '앵커볼트 설치', '강관 압입', '강관 압입 완료', '무수축 타설', '공사 완료']),
+        items: [
+          { img: im('civilEngineering_4_img01'), cap: '작업 전' },
+          { img: im('civilEngineering_4_img02'), cap: '코어 천공' },
+          { img: im('civilEngineering_4_img03'), cap: '코어 천공 완료' },
+          { img: im('civilEngineering_4_img04'), cap: '앵커볼트 설치' },
+          { img: im('civilEngineering_4_img05'), cap: '강관 압입' },
+          { img: im('civilEngineering_4_img06'), cap: '강관 압입 완료' },
+          { img: im('civilEngineering_4_img07'), cap: '무수축 타설' },
+          { img: im('civilEngineering_4_img08'), cap: '공사 완료' },
+        ],
       },
       {
         type: 'dl',
